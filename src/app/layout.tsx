@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Caveat, Inter, JetBrains_Mono } from "next/font/google";
+import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -54,7 +55,16 @@ export default function RootLayout({
             {children}
           </TooltipProvider>
         </ThemeProvider>
-        {process.env.VERCEL === "1" && <Analytics />}
+        {process.env.VERCEL === "1" && (
+          <>
+            <Analytics />
+            <Script
+              src="https://static.cloudflareinsights.com/beacon.min.js"
+              data-cf-beacon='{"token": "da5b6e98685545e3a30028ff0e736892"}'
+              strategy="afterInteractive"
+            />
+          </>
+        )}
       </body>
     </html>
   );
