@@ -27,15 +27,26 @@ export function Hero({ data }: { data: ResumeData }) {
       <div className="profile-cover">
         <BrandIllustration />
         <div className="hero-identity">
-          <Image
-            src={data.avatar}
-            alt={data.name}
-            width={160}
-            height={160}
-            preload
-            fetchPriority="high"
-            className="portrait"
-          />
+          <div className="portrait">
+            <Image
+              src={data.avatar}
+              alt={data.name}
+              width={160}
+              height={160}
+              preload
+              fetchPriority="high"
+            />
+            {data.avatarHover && (
+              <Image
+                src={data.avatarHover}
+                alt=""
+                aria-hidden
+                width={160}
+                height={160}
+                className="portrait-hover"
+              />
+            )}
+          </div>
           <div className="hero-name">
             <h1 id="profile-name">{data.name}</h1>
             <p>Backend systems & local AI.</p>

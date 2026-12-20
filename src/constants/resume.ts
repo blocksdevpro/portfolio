@@ -7,6 +7,7 @@ export const RESUME_DATA: ResumeData = {
   description:
     "I build backend systems in Rust, local AI apps, and developer tools.",
   avatar: "/portrait.webp",
+  avatarHover: "/portrait-color.webp",
 
   location: "Jharkhand, India",
   timezone: "Asia/Kolkata",

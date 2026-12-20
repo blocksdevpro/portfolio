@@ -2,7 +2,10 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
-    localPatterns: [{ pathname: "/portrait.webp", search: "" }],
+    localPatterns: [
+      { pathname: "/portrait.webp", search: "" },
+      { pathname: "/portrait-color.webp", search: "" },
+    ],
   },
   async headers() {
     return [

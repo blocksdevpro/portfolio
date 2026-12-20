@@ -374,12 +374,34 @@ html,
 }
 .portrait {
   pointer-events: auto;
+  position: relative;
   width: 160px;
   height: 160px;
   flex-shrink: 0;
-  object-fit: cover;
+  overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 50%;
+}
+.portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Duotone by default; hovering blends part of the colour back in.
+   Leaving uses a longer, gentler ease-out so the colour drains slowly. */
+.portrait .portrait-hover {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) {
+  .portrait:hover .portrait-hover {
+    opacity: 0.6;
+    transition-duration: 600ms;
+    transition-timing-function: cubic-bezier(0.33, 0, 0.2, 1);
+  }
 }
 .eyebrow {
   font:

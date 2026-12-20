@@ -60,6 +60,8 @@ export interface ResumeData {
   title: string;
   description: string;
   avatar: string;
+  /** Colour version of the avatar, partly revealed on hover. */
+  avatarHover?: string;
   location: string;
   timezone: string;
   email: string;
